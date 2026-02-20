@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity Tissa — Welcome Back</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5EFE0;
+    --deep: #1C2B1E;
+    --moss: #3D5A40;
+    --gold: #C9A84C;
+    --clay: #A0614A;
+    --cream: #FAF7F0;
+    --warm-white: #FDFBF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 40px 24px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(61,90,64,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 70%, rgba(160,97,74,0.1) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  /* Animated jungle leaf shapes */
+  .leaf {
+    position: absolute;
+    opacity: 0.06;
+    z-index: 0;
+  }
+  .leaf svg { fill: #7AB87E; }
+  .leaf-1 { top: -60px; right: -40px; width: 400px; animation: sway 8s ease-in-out infinite; }
+  .leaf-2 { bottom: -80px; left: -60px; width: 500px; animation: sway 11s ease-in-out infinite reverse; }
+  .leaf-3 { top: 40%; right: -100px; width: 300px; animation: sway 9s ease-in-out infinite 2s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg) translateY(0); }
+    50% { transform: rotate(3deg) translateY(-15px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 40px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 24px);
+    color: rgba(245,239,224,0.6);
+    margin-bottom: 16px;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 9vw, 96px);
+    line-height: 1.0;
+    color: var(--sand);
+    margin-bottom: 28px;
+    animation: fadeUp 1s ease 0.2s both;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(245,239,224,0.65);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--deep);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    padding: 18px 40px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .hero-cta:hover {
+    background: #DDB95A;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+  }
+
+  .hero-cta svg { transition: transform 0.3s ease; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    animation: fadeUp 1s ease 1s both;
+  }
+  .scroll-hint span {
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+    margin: 0 auto;
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ---- LETTER SECTION ---- */
+  .letter-section {
+    background: var(--cream);
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .letter-section::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 5%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    color: rgba(61,90,64,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .letter-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .letter-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(61,90,64,0.2);
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.5vw, 26px);
+    line-height: 1.8;
+    color: var(--deep);
+    font-weight: 300;
+  }
+
+  .letter-body p { margin-bottom: 24px; }
+
+  .letter-body strong {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--moss);
+  }
+
+  .letter-sig {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .sig-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .sig-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--deep);
+  }
+
+  /* ---- OFFER STRIP ---- */
+  .offer-strip {
+    background: var(--moss);
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .offer-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 18vw, 160px);
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .offer-content { position: relative; z-index: 1; }
+
+  .offer-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .offer-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .offer-headline em { font-style: italic; color: var(--gold); }
+
+  .offer-sub {
+    color: rgba(245,239,224,0.6);
+    font-size: 16px;
+    max-width: 440px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .offer-conditions {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .condition {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(245,239,224,0.7);
+    font-size: 14px;
+  }
+
+  .condition-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .offer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--deep);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    padding: 18px 44px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+
+  .offer-cta:hover {
+    background: #DDB95A;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  /* ---- WHY COME BACK ---- */
+  .why-section {
+    padding: 100px 24px;
+    background: var(--warm-white);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 300;
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 64px;
+    line-height: 1.2;
+  }
+
+  .section-title em { font-style: italic; color: var(--moss); }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .reason-card {
+    background: var(--cream);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .reason-card:hover { background: var(--sand); }
+
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .reason-card:hover::before { height: 100%; }
+
+  .reason-icon {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+
+  .reason-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .reason-desc {
+    font-size: 14px;
+    color: rgba(28,43,30,0.6);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ---- BRING A FRIEND ---- */
+  .friend-section {
+    background: var(--sand);
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .friend-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .friend-inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  .friend-text {}
+
+  .friend-offer-box {
+    background: var(--deep);
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .friend-offer-box::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,0.2);
+    pointer-events: none;
+  }
+
+  .friend-offer-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .friend-offer-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,239,224,0.5);
+    margin-bottom: 24px;
+  }
+
+  .friend-offer-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--sand);
+    line-height: 1.5;
+  }
+
+  /* ---- CLAIM FORM ---- */
+  .form-section {
+    background: var(--deep);
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 50%, rgba(61,90,64,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 30%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .form-wrapper {
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .form-title em { font-style: italic; color: var(--gold); }
+
+  .form-sub {
+    color: rgba(245,239,224,0.5);
+    font-size: 15px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .field-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .field-group label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,239,224,0.4);
+    font-weight: 500;
+  }
+
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--sand);
+    padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    width: 100%;
+  }
+
+  .field-group input::placeholder,
+  .field-group textarea::placeholder { color: rgba(245,239,224,0.25); }
+
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .field-group select option { background: var(--deep); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    padding: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .submit-btn:hover {
+    background: #DDB95A;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.25);
+  }
+
+  .form-note {
+    font-size: 12px;
+    color: rgba(245,239,224,0.3);
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    background: #111B12;
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--sand);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(245,239,224,0.3);
+    margin-bottom: 32px;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(245,239,224,0.4);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(245,239,224,0.2);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- WHATSAPP FLOAT ---- */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: #25D366;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    z-index: 100;
+    transition: all 0.3s ease;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+  }
+
+  /* ---- URGENCY BANNER ---- */
+  .urgency-bar {
+    background: var(--clay);
+    padding: 12px 24px;
+    text-align: center;
+  }
+
+  .urgency-bar p {
+    font-size: 13px;
+    color: rgba(245,239,224,0.9);
+    letter-spacing: 0.04em;
+  }
+
+  .urgency-bar strong { color: white; }
+
+  /* ---- SUCCESS STATE ---- */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .success-msg.show { display: block; }
+
+  .success-icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+
+  .success-msg h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--sand);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .success-msg p {
+    color: rgba(245,239,224,0.6);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- Urgency Bar -->
+<div class="urgency-bar">
+  <p>🦁 <strong>Yala Leopard Season is here.</strong> Offer valid for returning guests only — ends soon.</p>
+</div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/94XXXXXXXXX?text=Hi%2C%20I%20saw%20your%20welcome%20back%20offer%20and%20I%27d%20love%20to%20book!" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Leaf shapes -->
+  <div class="leaf leaf-1">
+    <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 0 C180 80 200 200 100 300 C0 200 20 80 100 0Z" />
+    </svg>
+  </div>
+  <div class="leaf leaf-2">
+    <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 0 C180 80 200 200 100 300 C0 200 20 80 100 0Z" />
+    </svg>
+  </div>
+  <div class="leaf leaf-3">
+    <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 0 C180 80 200 200 100 300 C0 200 20 80 100 0Z" />
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="badge">For Our Returning Guests Only</div>
+    <p class="hero-eyebrow">You've been here before.</p>
+    <h1 class="hero-title">Time to come<br><em>back.</em></h1>
+    <p class="hero-sub">Tissa is still here — the pool, the quiet mornings, the leopards in Yala. We've been waiting. And now we have something for you.</p>
+    <a href="#claim" class="hero-cta">
+      Claim Your 20% Off
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section">
+  <div class="letter-wrapper">
+    <div class="letter-label">A message from the owner</div>
+    <div class="letter-body reveal">
+      <p>You stayed with us once, and that means something to me.</p>
+      <p>I know how many options there are now, how easy it is to try somewhere new. But I also know <strong>what you felt</strong> when you woke up here — the stillness before the rest of the world was awake, the way the light comes through in the morning, the drive through the park.</p>
+      <p>I'm reaching out personally because I'd love for you to experience Tissa again. <strong>Yala's leopard sightings are at their best right now.</strong> Kataragama is alive with pilgrims and energy. The beach is ten minutes away.</p>
+      <p>We're not a large hotel. We'll never be. But what we are is yours — if you come back.</p>
+      <p>To say thank you for your loyalty, I'm offering all returning guests <strong>15–20% off your next stay.</strong> No codes. No catch. Just book directly and we'll take care of the rest.</p>
+    </div>
+    <div class="letter-sig reveal">
+      <div class="sig-line"></div>
+      <div class="sig-text">The Owner, Serenity Tissa</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER STRIP -->
+<section class="offer-strip">
+  <div class="offer-number">20%</div>
+  <div class="offer-content">
+    <div class="offer-tag">Exclusive Returning Guest Offer</div>
+    <h2 class="offer-headline">Up to <em>20% off</em><br>your next stay</h2>
+    <p class="offer-sub">A thank-you from us to you. Reserved only for guests who've stayed with us before.</p>
+    <div class="offer-conditions">
+      <div class="condition"><div class="condition-dot"></div><span>Valid for stays booked directly</span></div>
+      <div class="condition"><div class="condition-dot"></div><span>All room types included</span></div>
+      <div class="condition"><div class="condition-dot"></div><span>Limited availability</span></div>
+    </div>
+    <a href="#claim" class="offer-cta">
+      Book My Stay
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- WHY COME BACK -->
+<section class="why-section">
+  <p class="section-label reveal">Why Now</p>
+  <h2 class="section-title reveal">The best time to visit<br><em>Tissa</em> is right now</h2>
+  <div class="reasons-grid">
+    <div class="reason-card reveal">
+      <div class="reason-icon">🐆</div>
+      <h3 class="reason-title">Yala Leopard Season</h3>
+      <p class="reason-desc">The dry season brings leopards, elephants, and sloth bears to the water. Safari conditions don't get better than this — game viewing at its peak, just 30 minutes away.</p>
+    </div>
+    <div class="reason-card reveal">
+      <div class="reason-icon">🏖️</div>
+      <h3 class="reason-title">The Beach, Ten Minutes Away</h3>
+      <p class="reason-desc">Kirinda Beach. Calm waters, no crowds, golden evenings. Come back from the safari and watch the sun drop into the sea. That combination doesn't exist many places in the world.</p>
+    </div>
+    <div class="reason-card reveal">
+      <div class="reason-icon">🪔</div>
+      <h3 class="reason-title">Kataragama Is Alive</h3>
+      <p class="reason-desc">One of Sri Lanka's most sacred pilgrimage towns is on your doorstep. The energy, the rituals, the devotion — it's something you carry with you long after you leave.</p>
+    </div>
+    <div class="reason-card reveal">
+      <div class="reason-icon">🏊</div>
+      <h3 class="reason-title">The Serenity You Remember</h3>
+      <p class="reason-desc">The pool. The open-air spaces. Meals that feel unhurried. No overwhelming crowds. A hotel sized just right for people who want to feel like guests, not tourists.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRING A FRIEND -->
+<section class="friend-section">
+  <div class="friend-inner">
+    <div class="friend-text">
+      <p class="section-label reveal">Bring Someone</p>
+      <h2 class="section-title reveal" style="text-align:left;">Bring a friend.<br><em>Both of you benefit.</em></h2>
+      <p class="reveal" style="color:rgba(28,43,30,0.65); font-size:16px; line-height:1.8; font-weight:300; margin-top:-16px;">
+        Know someone who's been meaning to do a Yala trip? Bring them along. When you book as a group of two rooms or more, we'll extend the returning guest discount to your companions too.
+      </p>
+      <br>
+      <p class="reveal" style="color:rgba(28,43,30,0.5); font-size:14px; line-height:1.8;">
+        Mention it when you book. We'll sort the rest.
+      </p>
+    </div>
+    <div class="friend-offer-box reveal">
+      <div class="friend-offer-pct">20%</div>
+      <div class="friend-offer-label">Off for you & your group</div>
+      <div class="friend-offer-desc">Bring a friend and share the discount. Their first time. Your return. Both unforgettable.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAIM FORM -->
+<section class="form-section" id="claim">
+  <div class="form-wrapper">
+    <h2 class="form-title reveal">Claim your<br><em>discount</em></h2>
+    <p class="form-sub reveal">Fill in your details below and we'll confirm your exclusive rate within 24 hours.</p>
+
+    <form id="booking-form" class="form-fields reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Ayesha" required>
+        </div>
+        <div class="field-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Perera" required>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="ayesha@example.com" required>
+      </div>
+      <div class="field-group">
+        <label>WhatsApp / Phone</label>
+        <input type="tel" placeholder="+94 71 XXX XXXX">
+      </div>
+      <div class="form-row">
+        <div class="field-group">
+          <label>Check-In Date</label>
+          <input type="date" required>
+        </div>
+        <div class="field-group">
+          <label>Check-Out Date</label>
+          <input type="date" required>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Number of Guests</label>
+        <select>
+          <option>1–2 guests</option>
+          <option>3–4 guests</option>
+          <option>5–8 guests</option>
+          <option>Group of 9+</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Anything to note?</label>
+        <textarea rows="3" placeholder="Celebrating something special? Bringing family? Let us know…"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Reserve My Discounted Rate →</button>
+    </form>
+
+    <div class="success-msg" id="success">
+      <div class="success-icon">🌿</div>
+      <h3>We'll be in touch shortly.</h3>
+      <p>Thank you for coming back. We're confirming your discounted rate and will reach out within 24 hours via WhatsApp or email.</p>
+    </div>
+
+    <p class="form-note">This offer is for returning guests only. By submitting, you agree to be contacted by Serenity Tissa regarding your booking. No payment required at this stage.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Serenity Tissa</div>
+  <p class="footer-tagline">Tissa · Yala · Kataragama · Sri Lanka</p>
+  <div class="footer-links">
+    <a href="tel:+94XXXXXXXXX">Call Us</a>
+    <a href="mailto:info@serenitytissa.com">Email</a>
+    <a href="https://wa.me/94XXXXXXXXX">WhatsApp</a>
+    <a href="#">Location</a>
+  </div>
+  <p class="footer-copy">© 2025 Serenity Tissa. All rights reserved.</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('booking-form').style.display = 'none';
+    document.getElementById('success').classList.add('show');
+  }
+
+  // Set min dates
+  const today = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('input[type="date"]').forEach(input => {
+    input.min = today;
+  });
+</script>
+</body>
+</html>
